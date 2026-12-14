@@ -64,7 +64,7 @@
           "auth.verifier",
           "http.policy"
         ],
-        "briefing": "This app knows who calls over HTTP: there are verified actors and per-operation scopes.",
+        "briefing": "Identity (milpa/auth) is installed (ops: token:list, token:new, token:revoke). HTTP requests carry Milpa\\Auth\\AuthContext under PSR-7 attribute Milpa\\Auth\\Http\\AuthenticateMiddleware::ATTRIBUTE ('milpa.auth'): check $ctx->isAuthenticated(), $ctx->hasScope('<domain>:<action>'), $ctx->can('<resource>', '<action>'), $ctx->actor (id, type, scopes, roles, claims). Guard routes with Milpa\\Auth\\Http\\RequireScopeMiddleware or RequirePermissionMiddleware; operations declaring #[Needs] are enforced over HTTP by Milpa\\Auth\\Http\\AuthOperationHttpPolicy (fail-closed 401/403).",
         "contracts": {
           "auth.verifier": "Milpa\\Auth\\AuthContext",
           "http.policy": "Milpa\\Auth\\Http\\AuthOperationHttpPolicy"
