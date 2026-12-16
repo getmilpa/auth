@@ -25,6 +25,13 @@
   `Milpa\Auth\WebAuthn\*`. The lbuchs adapter and in-memory stores stay in
   `milpa/auth-webauthn` 0.2.
 
+## [0.12.1](https://github.com/getmilpa/auth/compare/v0.12.0...v0.12.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **manifest:** upgrade capability briefing, contracts, and metadata ([#57](https://github.com/getmilpa/auth/issues/57)) ([3cc9fb5](https://github.com/getmilpa/auth/commit/3cc9fb5a8ef05d570968dd8b2743becd459d0a28))
+
 ## [0.12.0](https://github.com/getmilpa/auth/compare/v0.11.2...v0.12.0) (2026-12-14)
 
 
