@@ -25,6 +25,50 @@
   `Milpa\Auth\WebAuthn\*`. The lbuchs adapter and in-memory stores stay in
   `milpa/auth-webauthn` 0.2.
 
+## [0.3.1](https://github.com/getmilpa/auth/compare/v0.12.3...v0.3.1) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* WebAuthnAssertionVerifier::verify, WebAuthnRegistrationVerifier::verify, PasskeyAuthenticator::authenticate and PasskeyLogin::login take a RelyingParty instead of string $rpId; assertions and registrations without UV or from an unlisted origin are refused; RelyingParty validates its id and origins. See UPGRADING.md.
+* Milpa\Auth\Contracts\Policy, Milpa\Auth\PolicyDecision and Milpa\Auth\PolicyEffect are removed. They were the seam for attribute-based rules that ADR 0002 decides this package does NOT have, and across the framework's 37 packages they had zero implementations and zero consumers. Authorization runs through PermissionResolver, PermissionCatalog and PermissionContext. See UPGRADING.md.
+
+### Features
+
+* a recognized passkey mints a session — the two surfaces converge ([#29](https://github.com/getmilpa/auth/issues/29)) ([0cf3aae](https://github.com/getmilpa/auth/commit/0cf3aae8d2646025f72fe3376b0cfd2b5f32a9b5))
+* AuthOperationHttpPolicy — deciding whether a caller may run an operation ([f24e7d0](https://github.com/getmilpa/auth/commit/f24e7d0d9d3c621ba665647aa7cb3a5dbaee43f5))
+* compose the passkey authentication ceremony safe, around a one-time challenge ([#27](https://github.com/getmilpa/auth/issues/27)) ([2ad338b](https://github.com/getmilpa/auth/commit/2ad338b88edd9bed500ff4a1ae7a1a6de8106adc))
+* FileSessionStore — a persistent session ledger for real cross-request logins ([#31](https://github.com/getmilpa/auth/issues/31)) ([cb0a18a](https://github.com/getmilpa/auth/commit/cb0a18a6ccfb07ca9b07c88ff9d8fba286db58ea))
+* own the WebAuthn ceremony vocabulary apps already import ([#33](https://github.com/getmilpa/auth/issues/33)) ([5d25f4d](https://github.com/getmilpa/auth/commit/5d25f4d83ebf7e31a94a2b786bff4209498092df))
+* release the Policy retirement as the breaking change it is ([#36](https://github.com/getmilpa/auth/issues/36)) ([0546ae7](https://github.com/getmilpa/auth/commit/0546ae7bf43892796d87ac3778d4f44cc02f0944))
+* upgrade capability briefing to micro-contract ([#55](https://github.com/getmilpa/auth/issues/55)) ([d28a3f0](https://github.com/getmilpa/auth/commit/d28a3f0ed600ae86c0e11d3774d6211f0f6fac2a))
+* verify a WebAuthn assertion — the crypto throat of the passkey path ([#23](https://github.com/getmilpa/auth/issues/23)) ([dcfabe7](https://github.com/getmilpa/auth/commit/dcfabe730ff2e1245e0630083ec8418cb159f4ff))
+* verify a WebAuthn registration and extract its credential ([#25](https://github.com/getmilpa/auth/issues/25)) ([21e4827](https://github.com/getmilpa/auth/commit/21e4827125916b3a8edeeeecb865334db43ab2bb))
+
+
+### Bug Fixes
+
+* a malformed permission key is answered with the form of a key, not with sample keys ([#44](https://github.com/getmilpa/auth/issues/44)) ([718bc1a](https://github.com/getmilpa/auth/commit/718bc1a1c702717a105ca0e417c0a0c135578b97))
+* a passkey ceremony is held to its origin and to a verified user ([#41](https://github.com/getmilpa/auth/issues/41)) ([3b15901](https://github.com/getmilpa/auth/commit/3b1590185d562cbc7fe860efcb34e5fd176f631a))
+* a simulated authenticator pads its coordinates, and the key that used to fail has a test ([#40](https://github.com/getmilpa/auth/issues/40)) ([aa04268](https://github.com/getmilpa/auth/commit/aa0426847d270baa9e50c1b44e421183dc5b145a))
+* **capability:** declara el contrato de cada id que provee ([f3e1aa1](https://github.com/getmilpa/auth/commit/f3e1aa17ad05546ffb0fd91021433f24e57eee9f))
+* **composer:** declarar type milpa-capability para que el paquete sea descubrible por lo que es ([05206f7](https://github.com/getmilpa/auth/commit/05206f7165b2ad553050b34cb9f23601f2e404ae))
+* **deps:** el pin de milpa/command deja de ser una jaula de un minor ([49400b1](https://github.com/getmilpa/auth/commit/49400b14183d097ea8db2f2535aa903a680284d5))
+* **deps:** el rango de milpa/command admite 0.6 ([6bcb61a](https://github.com/getmilpa/auth/commit/6bcb61a836a95b5b07c8faf61f124f5891052e2a))
+* **deps:** reach milpa/command ^0.7, where the ceiling grew a fifth dimension ([0d581ba](https://github.com/getmilpa/auth/commit/0d581bab02c5572cd2954f0436f6f99750b2bd89))
+* este paquete declara que aporta ([16be2ca](https://github.com/getmilpa/auth/commit/16be2ca68fc417c20fb05e960451ed25c34f7aad))
+* **manifest:** disambiguate capability briefing against overlapping family packages ([#59](https://github.com/getmilpa/auth/issues/59)) ([3a339ea](https://github.com/getmilpa/auth/commit/3a339eac03e40c2f8768b508c32973649adae4ad))
+* **manifest:** upgrade capability briefing, contracts, and metadata ([#57](https://github.com/getmilpa/auth/issues/57)) ([3cc9fb5](https://github.com/getmilpa/auth/commit/3cc9fb5a8ef05d570968dd8b2743becd459d0a28))
+* the capability contract speaks English ([e4e0270](https://github.com/getmilpa/auth/commit/e4e027046d32ab45cd38a518a47d860cd4b6aa87))
+* the manifest speaks the language it ships in ([#38](https://github.com/getmilpa/auth/issues/38)) ([e5bab18](https://github.com/getmilpa/auth/commit/e5bab18c46e45f84a9895423d72a67ca93936991))
+* the session store keeps a digest of a session id, not the id itself ([#46](https://github.com/getmilpa/auth/issues/46)) ([a19183d](https://github.com/getmilpa/auth/commit/a19183db1c363741a0d926798f63bb741099c961))
+* widen milpa/command and milpa/plugin pins to accept the 0.5/0.8 minors ([7888444](https://github.com/getmilpa/auth/commit/788844452fee09cc6d179800a62b60fc4f47ed15))
+
+
+### Miscellaneous Chores
+
+* release 0.3.0 ([de4049d](https://github.com/getmilpa/auth/commit/de4049d28d7cf7ebbd2dca14129c1d08b74ab9ff))
+
 ## [0.12.3](https://github.com/getmilpa/auth/compare/v0.12.2...v0.12.3) (2026-12-19)
 
 
